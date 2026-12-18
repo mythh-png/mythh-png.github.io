@@ -143,14 +143,20 @@ function makeTile(item, index) {
   btn.addEventListener("click", function () { openLightbox(index); });
 
   if (item.theme) {
-    btn.addEventListener("pointerenter", function () { setTheme(item.theme); });
+    btn.dataset.theme = item.theme;
     btn.addEventListener("focus", function () { setTheme(item.theme); });
+    btn.addEventListener("blur", clearTheme);
   }
-  btn.addEventListener("pointerleave", clearTheme);
-  btn.addEventListener("blur", clearTheme);
 
   return btn;
 }
+
+grid.addEventListener("pointerover", function (e) {
+  var tile = e.target && e.target.closest ? e.target.closest(".tile") : null;
+  if (tile && tile.dataset.theme) setTheme(tile.dataset.theme);
+});
+grid.addEventListener("pointerleave", clearTheme);
+grid.addEventListener("pointercancel", clearTheme);
 
 function render() {
   grid.innerHTML = "";
