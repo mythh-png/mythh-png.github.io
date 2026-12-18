@@ -182,6 +182,7 @@ function setTheme(color) {
   prev.style.opacity = "0";
   themeFront = themeFront ? 0 : 1;
   themeOn = true;
+  document.body.classList.add("is-themed");
 }
 
 function clearTheme() {
@@ -189,6 +190,7 @@ function clearTheme() {
   themeA.style.opacity = "0";
   themeB.style.opacity = "0";
   themeOn = false;
+  document.body.classList.remove("is-themed");
 }
 
 /* ---------- track player ---------- */
@@ -402,6 +404,125 @@ document.addEventListener("keydown", function (e) {
 
   window.addEventListener("resize", resize, { passive: true });
   resize();
+})();
+
+/* ---------- background swirl ---------- */
+
+(function () {
+  var canvas = document.getElementById("swirl");
+  if (!canvas) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+  if (!fine.matches || reduce.matches) { canvas.remove(); return; }
+
+  var ctx = canvas.getContext("2d");
+  if (!ctx) { canvas.remove(); return; }
+
+  var RES = 0.55;                 // backing store below CSS size: the field is soft, so it costs little
+  var FPS = 30;
+  var w = 0, h = 0;
+  var tex = buildTexture(560);
+  var px = 0, py = 0;             // eased pointer, -1..1 from centre
+  var txp = 0, typ = 0;
+  var last = 0, visible = true;
+  var lb = document.getElementById("lightbox");
+
+  function buildTexture(size) {
+    var c = document.createElement("canvas");
+    c.width = c.height = size;
+    var g = c.getContext("2d");
+    var img = g.createImageData(size, size);
+    var d = img.data;
+    var cx = size / 2, cy = size / 2;
+    var arms = 4;
+    var twist = 26;
+    var peak = 54;
+
+    for (var y = 0; y < size; y++) {
+      for (var x = 0; x < size; x++) {
+        var dx = (x - cx) / cx;
+        var dy = (y - cy) / cy;
+        var r = Math.sqrt(dx * dx + dy * dy);
+        var i = (y * size + x) * 4;
+        if (r < 0.02 || r > 1.06) continue;
+        var ang = Math.atan2(dy, dx);
+        var v = Math.sin(ang * arms + r * twist + 0.6);
+        if (v <= 0) continue;
+        v = Math.pow(v, 2.4);
+        var inner = Math.min(1, (r - 0.03) / 0.17);
+        var outer = 1 - Math.min(1, Math.max(0, (r - 0.58) / 0.47));
+        v *= inner * outer;
+        d[i] = 148;
+        d[i + 1] = 197;
+        d[i + 2] = 255;
+        d[i + 3] = v * peak;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    return c;
+  }
+
+  function draw(now) {
+    var t = now * 0.001;
+    var diag = Math.sqrt(w * w + h * h);
+    var scale = (diag / tex.width) * 1.06;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "lighter";
+
+    for (var k = 0; k < 2; k++) {
+      var dir = k ? -1 : 1;
+      var s = scale * (k ? 1.3 : 1);
+      ctx.save();
+      ctx.translate(w / 2 + px * (k ? -56 : 112), h / 2 + py * (k ? -40 : 74));
+      ctx.transform(1, py * 0.07 * dir, px * 0.07 * dir, 1, 0, 0);
+      ctx.rotate(t * (k ? -0.028 : 0.045));
+      ctx.scale(s, s);
+      ctx.globalAlpha = k ? 0.45 : 0.85;
+      ctx.drawImage(tex, -tex.width / 2, -tex.height / 2);
+      ctx.restore();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    if (lb && !lb.hidden) return;
+    if (now - last < 1000 / FPS) return;
+    last = now;
+    px += (txp - px) * 0.02;
+    py += (typ - py) * 0.02;
+    draw(now);
+  }
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(w * RES));
+    canvas.height = Math.max(1, Math.round(h * RES));
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(RES, 0, 0, RES, 0, 0);
+    draw(performance.now());
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    if (e.pointerType && e.pointerType !== "mouse") return;
+    txp = Math.max(-1, Math.min(1, (e.clientX - w / 2) / (w / 2)));
+    typ = Math.max(-1, Math.min(1, (e.clientY - h / 2) / (h / 2)));
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", function () {
+    visible = !document.hidden;
+  }, { passive: true });
+
+  window.addEventListener("resize", resize, { passive: true });
+
+  resize();
+  requestAnimationFrame(frame);
 })();
 
 /* ---------- auto-add new uploads ---------- */
