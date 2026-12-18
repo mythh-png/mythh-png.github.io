@@ -189,6 +189,7 @@ main { position: relative; z-index: 10; }
 
 .wordmark {
   position: relative;
+  z-index: 0;
   margin: 0;
   font-family: var(--display);
   font-weight: 400;
@@ -236,6 +237,8 @@ main { position: relative; z-index: 10; }
 }
 
 .hero-foot {
+  position: relative;
+  z-index: 2;
   display: grid;
   gap: 1.5rem;
   margin-top: clamp(1.4rem, 3.5vw, 2.2rem);
@@ -258,12 +261,16 @@ main { position: relative; z-index: 10; }
 }
 
 .hero-actions {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-wrap: wrap;
   gap: 0.7rem;
 }
 
 .btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -277,13 +284,24 @@ main { position: relative; z-index: 10; }
   border: 1px solid var(--line-strong);
   background: transparent;
   color: var(--ink);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
   transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
 }
 
 .btn:hover,
 .btn:focus-visible {
   border-color: var(--ink);
+  background: rgba(237, 234, 228, 0.12);
   transform: translateY(-1px);
+}
+
+.btn:active { transform: translateY(0); }
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .btn-solid {
@@ -339,6 +357,10 @@ main { position: relative; z-index: 10; }
 }
 
 /* ---------- work grid ---------- */
+
+#work,
+#about,
+#contact { scroll-margin-top: 1.2rem; }
 
 .work {
   max-width: var(--max);
