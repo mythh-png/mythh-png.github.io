@@ -120,6 +120,15 @@ function render() {
     grid.appendChild(makeTile(item, i));
   });
   countEl.textContent = items.length + (items.length === 1 ? " cover" : " covers");
+
+  // keep the scrolling ticker's count in sync with what is actually on the page
+  var tickerText = items.length + " covers · 2026";
+  var spans = document.querySelectorAll(".ticker-track span");
+  for (var i = 0; i < spans.length; i++) {
+    if (/^\d+ covers · 2026$/.test(spans[i].textContent.trim())) {
+      spans[i].textContent = tickerText;
+    }
+  }
 }
 
 /* ---------- lightbox ---------- */
