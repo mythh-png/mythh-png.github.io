@@ -569,3 +569,62 @@ function loadUploaded() {
 items = GALLERY.slice();
 render();
 loadUploaded();
+
+/* ---------- commission buttons ---------- */
+
+(function () {
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  var toast = null;
+  var hideTimer = null;
+  var goneTimer = null;
+
+  function getToast() {
+    if (toast) return toast;
+    toast = document.createElement("p");
+    toast.className = "mailto-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.hidden = true;
+    document.body.appendChild(toast);
+    return toast;
+  }
+
+  function showToast(text) {
+    var node = getToast();
+    node.textContent = text;
+    node.hidden = false;
+    node.classList.remove("is-on");
+    void node.offsetWidth;
+    node.classList.add("is-on");
+    clearTimeout(hideTimer);
+    clearTimeout(goneTimer);
+    hideTimer = setTimeout(function () {
+      node.classList.remove("is-on");
+      goneTimer = setTimeout(function () { node.hidden = true; }, 400);
+    }, 6500);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return Promise.reject(new Error("clipboard unavailable"));
+  }
+
+  /* A mailto link does nothing at all on a desktop with no mail app set up,
+     which is most Windows machines. On a desktop, copy the address and say
+     so on screen, and still let the link try to open a mail app. */
+  document.addEventListener("click", function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;
+    if (!link || !finePointer.matches) return;
+    var raw = (link.getAttribute("href") || "").slice(7).split("?")[0];
+    var address = "";
+    try { address = decodeURIComponent(raw); } catch (err) { address = raw; }
+    if (!address) return;
+    copyText(address).then(function () {
+      showToast(address + " copied. Paste it into your email app.");
+    }, function () {
+      showToast("Email me at " + address);
+    });
+  }, false);
+})();
