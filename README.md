@@ -47,7 +47,7 @@ Open `index.html`, click the pencil icon, and edit the two links near the bottom
 in the Contact section. They look like `mailto:myth.png@gmail.com` and
 `instagram.com/mythh.png`.
 
-## The 12 covers that shipped with the site
+## The 32 covers that shipped with the site
 
 These are listed inside `app.js` in the `GALLERY` list, with their titles,
 artists and dates. You do not need to touch that list to add new work —

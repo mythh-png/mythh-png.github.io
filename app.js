@@ -1,5 +1,5 @@
 /* MYTH — portfolio gallery
-   The 12 covers below are the built-in portfolio.
+   The covers below are the built-in portfolio.
    Anything new you upload into the covers/ folder appears automatically. */
 
 var GALLERY = [
@@ -14,7 +14,27 @@ var GALLERY = [
   { file: "09-love-gun.jpg",               title: "Love Gun",                artist: "@whatsaheart3",   type: "Single cover",   month: "October 2026" },
   { file: "10-bleed4u.jpg",                title: "bleed4u",                 artist: "kieri",           type: "Single cover",   month: "September 2026" },
   { file: "11-sore-loser.jpg",             title: "sore loser",              artist: "@andrewgardenn",  type: "Single cover",   month: "September 2026" },
-  { file: "12-archive.jpg",                title: "Archive.",                artist: "Personal project", type: "Playlist cover", month: "September 2026" }
+  { file: "12-archive.jpg",                title: "Archive.",                artist: "Personal project", type: "Playlist cover", month: "September 2026" },
+  { file: "13-kicking-cars.jpg", title: "Kicking Cars", artist: "@panchiko_deathmetal", type: "Cover", month: "" },
+  { file: "14-wish.jpg", title: "wish", artist: "@aileyrainn", type: "Cover", month: "" },
+  { file: "15-scars.jpg", title: "scars", artist: "@novulent", type: "Cover", month: "" },
+  { file: "16-unknown-feelings.jpg", title: "unknown feelings", artist: "@novulent", type: "Cover", month: "" },
+  { file: "17-how-can-i-forget.jpg", title: "How can i forget", artist: "@mahfouzz_", type: "Cover", month: "" },
+  { file: "18-reckless-redesign.jpg", title: "Reckless", artist: "@chandol.wav", type: "Cover", month: "" },
+  { file: "19-december-alchemy.jpg", title: "December Alchemy", artist: "@h3nce", type: "Cover", month: "" },
+  { file: "20-some-kind-of-necromancer.jpg", title: "some kind of necromancer", artist: "@tigerreally", type: "Cover", month: "" },
+  { file: "21-once-then-well-be-free.jpg", title: "Once then we'll be free", artist: "@whirrwhoreforlyfe", type: "Cover", month: "" },
+  { file: "22-run-like-hell.jpg", title: "Run Like Hell", artist: "@ihatebixby", type: "Cover", month: "" },
+  { file: "23-embers.jpg", title: "Embers", artist: "@deadbutterfliesband", type: "Cover", month: "" },
+  { file: "24-float-away.jpg", title: "Float Away", artist: "@thegrinns", type: "Cover", month: "" },
+  { file: "25-nervous.jpg", title: "Nervous", artist: "@cryingcitymusic", type: "Cover", month: "" },
+  { file: "26-across-the-sea.jpg", title: "Across the sea", artist: "@bluchrist", type: "Cover", month: "" },
+  { file: "27-intergrade.jpg", title: "Intergrade", artist: "@wwenszy", type: "Cover", month: "" },
+  { file: "28-i-know-youre-sleeping.jpg", title: "I know you're sleeping", artist: "crayon", type: "Cover", month: "" },
+  { file: "29-internet-romantics.jpg", title: "Internet romantics", artist: "@vlmpapc", type: "Cover", month: "" },
+  { file: "30-doubt.jpg", title: "Doubt", artist: "chandol.wav", type: "Cover", month: "" },
+  { file: "31-reckless.jpg", title: "Reckless", artist: "chandol.wav", type: "Cover", month: "" },
+  { file: "32-2002.jpg", title: "2002", artist: "Chandol", type: "Cover", month: "" }
 ];
 
 var COVERS_DIR = "covers/";
