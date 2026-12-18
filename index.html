@@ -24,13 +24,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="scanlines" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
+<div class="theme-a" id="theme-a" aria-hidden="true"></div>
+<div class="theme-b" id="theme-b" aria-hidden="true"></div>
+<canvas class="liquid" id="liquid" aria-hidden="true"></canvas>
 
 <header class="topbar">
   <a class="mark" href="#top">MYTH</a>
@@ -142,14 +145,27 @@
   <button class="lb-nav lb-prev" id="lb-prev" aria-label="Previous artwork">&#8249;</button>
   <button class="lb-nav lb-next" id="lb-next" aria-label="Next artwork">&#8250;</button>
   <figure class="lb-figure">
-    <img id="lb-img" src="" alt="">
-    <figcaption class="lb-cap">
-      <span class="lb-title" id="lb-title"></span>
-      <span class="lb-meta" id="lb-meta"></span>
-    </figcaption>
+    <div class="lb-media">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-panel">
+      <figcaption class="lb-cap">
+        <span class="lb-title" id="lb-title"></span>
+        <span class="lb-meta" id="lb-meta"></span>
+      </figcaption>
+      <p class="lb-note" id="lb-note"></p>
+      <div class="lb-actions">
+        <button class="btn btn-play" id="lb-play" type="button" aria-pressed="false">
+          <span class="play-glyph" aria-hidden="true"></span>
+          <span id="lb-play-label">Play track</span>
+        </button>
+        <a class="btn btn-ghost" href="mailto:myth.png@gmail.com?subject=Cover%20art%20commission">Commission a cover</a>
+      </div>
+      <div class="lb-player" id="lb-player" hidden></div>
+    </div>
   </figure>
 </div>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
