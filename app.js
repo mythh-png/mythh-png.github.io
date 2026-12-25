@@ -1,4 +1,6 @@
 var GALLERY = [
+  { file: "33-kawakiwoameku.jpg", title: "kawakiwoameku", artist: "@373off", type: "Cover", month: "December 2026", theme: "#2f2fbf", track: "",
+    note: "A girl's face turns down and away into blue static, with the katakana title stamped twice across the top in white pixel type and hard bars of pink light cutting through the left side. It reads like a screen that gave out mid-frame. This one is for Minami's \"kawakiwoameku\", with Ado's cover in mind. Made in December 2026." },
   { file: "01-complicated.jpg", title: "Complicated", artist: "@wwenszy", type: "Single cover", month: "December 2026", theme: "#3d567f", track: "spotify:6i2NAO6Y67XJMhVvNBl1tD",
     note: "Half the face goes black and the other half burns out in blue static, with the title running vertically down the right edge so it reads like a watermark. It is for wenszy's \"complicated\", a single from 2023. Made in December 2026." },
   { file: "02-be-ur-man.jpg", title: "be ur man", artist: "@s0rrowmusic", type: "Single cover", month: "November 2026", theme: "#32b3d1", track: "spotify:4YQ0oPbgemibMkGdjKdht9",
@@ -527,13 +529,25 @@ document.addEventListener("keydown", function (e) {
 
 /* ---------- auto-add new uploads ---------- */
 
+function cleanPart(s) {
+  return s.replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function parseName(filename) {
-  var base = filename.replace(IMAGE_EXT, "").replace(/[_-]+/g, " ").trim();
-  var parts = base.split(" - ");
+  var base = filename.replace(IMAGE_EXT, "").trim();
+  // Split on the " - " separator BEFORE touching underscores or hyphens,
+  // so a title with a hyphen in it survives intact.
+  var parts = base.split(/\s+[-\u2013\u2014]\s+/);
+  var title = base;
+  var artist = "";
   if (parts.length >= 2) {
-    return { title: parts[0].trim(), artist: parts[1].trim() };
+    title = parts[0];
+    artist = parts.slice(1).join(" - ");
   }
-  return { title: base, artist: "" };
+  title = cleanPart(title);
+  artist = cleanPart(artist);
+  if (!title) title = cleanPart(base);
+  return { title: title, artist: artist };
 }
 
 function loadUploaded() {
